@@ -1,0 +1,607 @@
+.root {
+  position: absolute;
+  inset: 0;
+  background: #04130b;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #08231a 0%, #04130b 70%, #020a06 100%);
+}
+
+.map :global(.leaflet-container) {
+  background: transparent;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  outline: none;
+}
+
+/* ===== PIN ICONS (jobs on the map) ===== */
+.map :global(.opsPinIcon) {
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+}
+.map :global(.pinWrap) {
+  position: relative;
+  width: 44px;
+  height: 34px;
+  cursor: pointer;
+}
+.map :global(.pinDisc) {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  /* Translucent background so judet labels and roads underneath remain
+     visible. The vehicle SVG itself stays at full opacity for clarity. */
+  background: color-mix(in srgb, var(--c) 60%, transparent);
+  border: 1.5px solid var(--c);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c) 55%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 4px;
+  box-sizing: border-box;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+.map :global(.pinDisc svg) {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.map :global(.pinWrap:hover .pinDisc) {
+  background: var(--c);
+  transform: scale(1.35);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.08), 0 0 28px var(--c);
+  z-index: 10;
+  border-color: #fff;
+}
+.map :global(.pinBadge) {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #04130b;
+  color: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--c);
+  line-height: 1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* TODAY pin: yellow pulsing ring + small time chip on top. */
+.map :global(.pinToday .pinDisc) {
+  animation: pinTodayPulse 2.2s ease-in-out infinite;
+}
+@keyframes pinTodayPulse {
+  0%, 100% {
+    box-shadow: 0 0 22px var(--c), 0 0 0 2px var(--ring), 0 0 0 0 rgba(250, 204, 21, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 22px var(--c), 0 0 0 2px var(--ring), 0 0 0 12px rgba(250, 204, 21, 0);
+  }
+}
+.map :global(.pinTimeChip) {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #facc15;
+  color: #04130b;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 2px solid #04130b;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ===== BASE MARKERS (team home base) ===== */
+.map :global(.opsBaseIcon) {
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+}
+.map :global(.baseWrap) {
+  position: relative;
+  width: 32px;
+  height: 24px;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.map :global(.baseDisc) {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  /* Bases are reference markers — keep them faint so they don't fight
+     judet names for attention. Color shows on hover. */
+  background: color-mix(in srgb, var(--c) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 80%, transparent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--c) 40%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 3px;
+  box-sizing: border-box;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+.map :global(.baseDisc svg) {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.map :global(.baseBadge) {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 7px;
+  background: #04130b;
+  color: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--c);
+  line-height: 1;
+}
+.map :global(.baseWrap:hover) {
+  opacity: 1;
+}
+.map :global(.baseWrap:hover .baseDisc) {
+  background: var(--c);
+  transform: scale(1.6);
+  box-shadow: 0 0 18px var(--c);
+  border-color: #fff;
+}
+
+.map :global(.baseTooltip) {
+  background: rgba(4, 19, 11, 0.96) !important;
+  color: #fff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 6px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.18em !important;
+  font-size: 11px !important;
+  padding: 5px 10px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* ===== JUDEȚ LABELS ===== */
+.map :global(.judetLabelIcon) {
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+.map :global(.judetLabel) {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: rgba(240, 250, 243, 0.95);
+  text-shadow: 0 0 4px #04130b, 0 0 8px #04130b, 0 0 12px #04130b, 0 1px 0 #04130b,
+    0 -1px 0 #04130b, 1px 0 0 #04130b, -1px 0 0 #04130b, 2px 0 0 #04130b, -2px 0 0 #04130b;
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  position: relative;
+  transform: translate(-50%, -50%);
+  display: inline-block;
+}
+
+.map :global(.judetTooltip) {
+  display: none !important;
+}
+
+/* ===== CITY LABELS (visible only when zoomed in) ===== */
+.map :global(.cityLabelIcon) {
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+.map :global(.cityLabel) {
+  font-family: 'Inter', system-ui, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  position: relative;
+  transform: translate(-50%, -50%);
+  animation: cityFadeIn 240ms ease-out;
+}
+@keyframes cityFadeIn {
+  from { opacity: 0; transform: translate(-50%, -45%); }
+  to   { opacity: 1; transform: translate(-50%, -50%); }
+}
+.map :global(.cityDot) {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #facc15;
+  border: 1.5px solid #04130b;
+  box-shadow: 0 0 6px rgba(250, 204, 21, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.3);
+  flex: 0 0 auto;
+}
+.map :global(.cityName) {
+  color: #fef3c7;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-shadow:
+    0 0 4px #04130b, 0 0 8px #04130b, 0 0 12px #04130b,
+    0 1px 0 #04130b, 0 -1px 0 #04130b, 1px 0 0 #04130b, -1px 0 0 #04130b;
+}
+/* Tier 1 = bigger / brighter (capitals) */
+/* Tier 1 — county capitals */
+.map :global(.cityTier1 .cityName) {
+  font-size: 12px;
+  color: #fffbeb;
+}
+.map :global(.cityTier1 .cityDot) {
+  width: 8px;
+  height: 8px;
+  background: #fcd34d;
+}
+/* Tier 2 — secondary cities */
+.map :global(.cityTier2 .cityName) {
+  font-size: 10.5px;
+  color: rgba(254, 243, 199, 0.85);
+}
+/* Tier 3 — small towns */
+.map :global(.cityTier3 .cityName) {
+  font-size: 9px;
+  color: rgba(254, 243, 199, 0.7);
+}
+.map :global(.cityTier3 .cityDot) {
+  width: 5px;
+  height: 5px;
+}
+/* Tier 4 — villages */
+.map :global(.cityTier4 .cityName) {
+  font-size: 8px;
+  color: rgba(254, 243, 199, 0.55);
+}
+.map :global(.cityTier4 .cityDot) {
+  width: 4px;
+  height: 4px;
+  background: rgba(250, 204, 21, 0.7);
+}
+
+/* ===== ZOOM / RESET CONTROLS ===== */
+.controls {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(10, 16, 14, 0.9);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.ctrlBtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #e6f4ec;
+  font-size: 24px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: all 120ms ease;
+  line-height: 1;
+}
+.ctrlBtn:hover {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.5);
+  color: #fff;
+}
+
+/* ===== QUICK POPUP (level 1: title + team) ===== */
+.quick {
+  position: absolute;
+  z-index: 1500;
+  transform: translate(-50%, -100%);
+  background: rgba(4, 19, 11, 0.97);
+  border: 1.5px solid rgba(34, 197, 94, 0.5);
+  border-radius: 12px;
+  padding: 10px 12px 10px 14px;
+  color: #e6f4ec;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+  white-space: nowrap;
+  animation: pop 180ms cubic-bezier(0.2, 0.8, 0.2, 1.2);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -90%) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+.quickInner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.quickTitle {
+  font-size: 16px;
+  font-weight: 800;
+  color: #f0faf3;
+  letter-spacing: 0.01em;
+}
+.quickTeam {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.quickActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  padding-left: 12px;
+}
+.quickDetailsBtn {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  color: #22c55e;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+.quickDetailsBtn:hover {
+  background: rgba(34, 197, 94, 0.3);
+  color: #fff;
+}
+.quickCloseBtn {
+  background: transparent;
+  border: none;
+  color: rgba(230, 244, 236, 0.45);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 6px;
+  line-height: 1;
+}
+.quickCloseBtn:hover {
+  color: #fff;
+}
+.quickArrow {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: rgba(4, 19, 11, 0.97);
+  border-right: 1.5px solid rgba(34, 197, 94, 0.5);
+  border-bottom: 1.5px solid rgba(34, 197, 94, 0.5);
+}
+
+/* ===== DETAILS PANEL (level 2: full information) ===== */
+.detailsBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 160ms ease;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.details {
+  width: min(440px, 92vw);
+  background: #0d1411;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  border-radius: 14px;
+  color: #e6f4ec;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+  font-family: 'Inter', system-ui, sans-serif;
+  padding: 22px 22px 18px;
+  animation: dialogIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1.1);
+}
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.detailsHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.detailsType {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #22c55e;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+.detailsTitle {
+  font-size: 22px;
+  font-weight: 900;
+  color: #f0faf3;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.detailsClose {
+  background: transparent;
+  border: none;
+  color: rgba(230, 244, 236, 0.5);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+}
+.detailsClose:hover {
+  color: #fff;
+}
+
+.detailsTeam {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid;
+  margin-bottom: 16px;
+}
+.detailsTeamBadge {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+  color: #04130b;
+  letter-spacing: 0.04em;
+}
+.detailsTeamName {
+  font-size: 16px;
+  font-weight: 900;
+  color: #f0faf3;
+  letter-spacing: 0.04em;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.detailsField {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.detailsLabel {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: rgba(230, 244, 236, 0.5);
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+.detailsValue {
+  font-size: 16px;
+  font-weight: 800;
+  color: #f0faf3;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+}
+
+.detailsNote {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.detailsNoteText {
+  font-size: 14px;
+  color: rgba(230, 244, 236, 0.85);
+  line-height: 1.5;
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+
+.detailsActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.detailsBtn {
+  flex: 1;
+  min-width: 110px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(230, 244, 236, 0.9);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+.detailsBtn:hover {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(34, 197, 94, 0.5);
+  color: #fff;
+}
+.detailsBtnDanger {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+.detailsBtnDanger:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.7);
+  color: #fff;
+}

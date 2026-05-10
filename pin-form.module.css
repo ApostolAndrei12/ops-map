@@ -1,0 +1,203 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog {
+  width: min(460px, 92vw);
+  background: #0d1411;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: 14px;
+  padding: 22px 22px 18px;
+  color: #e6f4ec;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 60px rgba(34, 197, 94, 0.08);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #22c55e;
+}
+
+.coords {
+  font-size: 11px;
+  color: rgba(230, 244, 236, 0.45);
+  margin-top: 2px;
+  margin-bottom: 18px;
+  letter-spacing: 0.06em;
+}
+
+.label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: rgba(230, 244, 236, 0.55);
+  font-weight: 700;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f0faf3;
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 120ms ease, background 120ms ease;
+  box-sizing: border-box;
+}
+.input:focus,
+.textarea:focus {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.06);
+}
+.textarea {
+  resize: vertical;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.typeGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dayChips {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.dayChip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: rgba(230, 244, 236, 0.75);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 120ms ease;
+  line-height: 1;
+}
+.dayChip:hover {
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #fff;
+}
+.dayChipActive {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: #22c55e;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.3);
+}
+.dayChipDow {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.dayChipNum {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Date/time inputs need explicit color or browser shows them dark on dark */
+.input[type='date'],
+.input[type='time'] {
+  color-scheme: dark;
+}
+
+.typeBtn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(230, 244, 236, 0.7);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 120ms ease;
+}
+.typeBtn:hover {
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #f0faf3;
+}
+.typeBtnActive {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: #22c55e;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.25);
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.cancelBtn,
+.createBtn {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 120ms ease;
+}
+.cancelBtn {
+  background: transparent;
+  color: rgba(230, 244, 236, 0.6);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.cancelBtn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.createBtn {
+  background: #22c55e;
+  color: #0a100c;
+  border-color: #22c55e;
+}
+.createBtn:hover {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+.createBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

@@ -1,0 +1,65 @@
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1;
+  user-select: none;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  white-space: nowrap;
+}
+
+.iulian {
+  font-weight: 900;
+  color: #f0faf3;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.cantar {
+  font-weight: 900;
+  color: #22c55e;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 16px rgba(34, 197, 94, 0.55), 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.tagline {
+  margin-top: 5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(230, 244, 236, 0.55);
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Sizes */
+.sm .iulian,
+.sm .cantar {
+  font-size: 18px;
+}
+.sm .tagline {
+  font-size: 8px;
+  margin-top: 4px;
+}
+
+.md .iulian,
+.md .cantar {
+  font-size: 26px;
+}
+.md .tagline {
+  font-size: 9px;
+}
+
+.lg .iulian,
+.lg .cantar {
+  font-size: 32px;
+}
+.lg .tagline {
+  font-size: 10px;
+  margin-top: 6px;
+}

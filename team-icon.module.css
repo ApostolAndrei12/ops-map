@@ -1,0 +1,52 @@
+.icon {
+  position: relative;
+  border-radius: 11px;
+  border: 2px solid rgba(4, 19, 11, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 5px 6px;
+  box-sizing: border-box;
+}
+.svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.badge {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 18px;
+  /* Padding egal stanga-dreapta so text stays centred even for 2-char badges. */
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #04130b;
+  color: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  /* Zero letter-spacing — positive spacing shifts multi-char text right. */
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1.5px solid currentColor;
+  line-height: 1;
+  /* Prevent the pill from growing wider than the icon itself. */
+  max-width: 36px;
+  white-space: nowrap;
+}

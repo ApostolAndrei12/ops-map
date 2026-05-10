@@ -1,0 +1,100 @@
+.shell {
+  position: fixed;
+  inset: 0;
+  background: #04130b;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #e6f4ec;
+}
+
+.shellFull {
+  /* full-screen mode marker — sidebar slides itself out */
+}
+
+:global(html),
+:global(body),
+:global(#root) {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #04130b;
+  overflow: hidden;
+}
+
+:global(body) {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* "You are viewing a non-current week" banner — bottom center */
+.weekBanner {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  background: rgba(234, 179, 8, 0.18);
+  border: 1.5px solid rgba(234, 179, 8, 0.55);
+  color: #fef3c7;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+  animation: bannerIn 240ms cubic-bezier(0.2, 0.8, 0.2, 1.1);
+  font-family: 'Inter', system-ui, sans-serif;
+  pointer-events: auto;
+}
+.weekBanner strong {
+  color: #facc15;
+  font-weight: 900;
+}
+.weekBannerBtn {
+  background: rgba(234, 179, 8, 0.25);
+  border: 1px solid rgba(234, 179, 8, 0.5);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+.weekBannerBtn:hover {
+  background: rgba(234, 179, 8, 0.45);
+}
+@keyframes bannerIn {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to   { opacity: 1; transform: translate(-50%, 0);    }
+}
+
+/* Toast for ephemeral confirmations */
+.toast {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2500;
+  background: rgba(4, 19, 11, 0.96);
+  border: 1.5px solid rgba(34, 197, 94, 0.6);
+  color: #f0faf3;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7);
+  animation: toastIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1.1);
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to   { opacity: 1; transform: translate(-50%, 0);     }
+}
